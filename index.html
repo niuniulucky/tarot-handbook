@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2eada" />
+    <title>牌库 · 塔罗学习手册</title>
+    <link rel="stylesheet" href="./theme.css" />
+  </head>
+  <body data-page-id="library" data-entry="true">
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">塔罗学习手册</span>
+        <span class="brand-sub">Tarot</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./overview.html">总论</a>
+        <a href="./index.html" aria-current="page">牌库</a>
+        <a href="./spreads.html">牌阵</a>
+        <a href="./notes.html">笔记</a>
+        <a href="./backup.html">备份</a>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section class="page-head">
+        <span class="eyebrow">78 张牌 · 全部收录</span>
+        <h1>牌库</h1>
+        <p class="lede">按名称、关键词或牌组检索。每张牌包含正逆位牌意、元素与星象对应，以及你自己的学习笔记。</p>
+      </section>
+      <a class="entry-banner" href="./overview.html">
+        <span class="entry-kicker">先看这里</span>
+        <span class="entry-title">塔罗总论 · 十章学习地图</span>
+        <span class="entry-desc">从 78 张牌的组成方式讲起，把四元素、数字、逆位、牌阵串成一套结构，再进具体牌意。</span>
+        <span class="entry-arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="toolbar">
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">查</span>
+          <label class="visually-hidden" for="card-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜索牌名或关键词</label>
+          <input id="card-search" type="search" placeholder="搜索牌名、关键词，例如「愚者」「结束」" autocomplete="off" />
+        </div>
+        <div class="chips" role="group" aria-label="按牌组筛选">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="major" aria-pressed="false">大阿卡纳</button>
+          <button class="chip" type="button" data-filter="wands" aria-pressed="false">权杖</button>
+          <button class="chip" type="button" data-filter="cups" aria-pressed="false">圣杯</button>
+          <button class="chip" type="button" data-filter="swords" aria-pressed="false">宝剑</button>
+          <button class="chip" type="button" data-filter="pentacles" aria-pressed="false">星币</button>
+        </div>
+      </div>
+      <p class="result-count" id="result-count">共 78 张</p>
+      <ul class="card-grid" id="card-grid">
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=fool" data-suit="major" data-search="愚者 the fool 大阿卡纳 起点 纯粹 冒险 未知">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/fool.jpg" alt="愚者牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 0</span>
+            <span class="card-name">愚者</span>
+            <span class="card-en">The Fool</span>
+            <span class="card-keys"><span>起点</span><span>纯粹</span><span>冒险</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=magician" data-suit="major" data-search="魔术师 the magician 大阿卡纳 意志 显化 资源 专注">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/magician.jpg" alt="魔术师牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 I</span>
+            <span class="card-name">魔术师</span>
+            <span class="card-en">The Magician</span>
+            <span class="card-keys"><span>意志</span><span>显化</span><span>资源</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=priestess" data-suit="major" data-search="女祭司 the high priestess 大阿卡纳 直觉 潜意识 静默 未揭示">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/priestess.jpg" alt="女祭司牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 II</span>
+            <span class="card-name">女祭司</span>
+            <span class="card-en">The High Priestess</span>
+            <span class="card-keys"><span>直觉</span><span>潜意识</span><span>静默</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=empress" data-suit="major" data-search="皇后 the empress 大阿卡纳 丰盛 滋养 感官 创造">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/empress.jpg" alt="皇后牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 III</span>
+            <span class="card-name">皇后</span>
+            <span class="card-en">The Empress</span>
+            <span class="card-keys"><span>丰盛</span><span>滋养</span><span>感官</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=emperor" data-suit="major" data-search="皇帝 the emperor 大阿卡纳 秩序 边界 权威 结构">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/emperor.jpg" alt="皇帝牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 IV</span>
+            <span class="card-name">皇帝</span>
+            <span class="card-en">The Emperor</span>
+            <span class="card-keys"><span>秩序</span><span>边界</span><span>权威</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=hierophant" data-suit="major" data-search="教皇 the hierophant 大阿卡纳 传统 教导 体系 归属">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/hierophant.jpg" alt="教皇牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 V</span>
+            <span class="card-name">教皇</span>
+            <span class="card-en">The Hierophant</span>
+            <span class="card-keys"><span>传统</span><span>教导</span><span>体系</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=lovers" data-suit="major" data-search="恋人 the lovers 大阿卡纳 选择 结合 价值 契合">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/lovers.jpg" alt="恋人牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 VI</span>
+            <span class="card-name">恋人</span>
+            <span class="card-en">The Lovers</span>
+            <span class="card-keys"><span>选择</span><span>结合</span><span>价值</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=chariot" data-suit="major" data-search="战车 the chariot 大阿卡纳 推进 掌控 意志 胜利">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/chariot.jpg" alt="战车牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 VII</span>
+            <span class="card-name">战车</span>
+            <span class="card-en">The Chariot</span>
+            <span class="card-keys"><span>推进</span><span>掌控</span><span>意志</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=strength" data-suit="major" data-search="力量 strength 大阿卡纳 柔韧 耐心 驯服 内在">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/strength.jpg" alt="力量牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 VIII</span>
+            <span class="card-name">力量</span>
+            <span class="card-en">Strength</span>
+            <span class="card-keys"><span>柔韧</span><span>耐心</span><span>驯服</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=hermit" data-suit="major" data-search="隐士 the hermit 大阿卡纳 独处 内省 求索 提灯">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/hermit.jpg" alt="隐士牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 IX</span>
+            <span class="card-name">隐士</span>
+            <span class="card-en">The Hermit</span>
+            <span class="card-keys"><span>独处</span><span>内省</span><span>求索</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=wheel" data-suit="major" data-search="命运之轮 wheel of fortune 大阿卡纳 循环 转折 时机 无常">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wheel.jpg" alt="命运之轮牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 X</span>
+            <span class="card-name">命运之轮</span>
+            <span class="card-en">Wheel of Fortune</span>
+            <span class="card-keys"><span>循环</span><span>转折</span><span>时机</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=justice" data-suit="major" data-search="正义 justice 大阿卡纳 平衡 因果 诚实 决断">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/justice.jpg" alt="正义牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XI</span>
+            <span class="card-name">正义</span>
+            <span class="card-en">Justice</span>
+            <span class="card-keys"><span>平衡</span><span>因果</span><span>诚实</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=hanged" data-suit="major" data-search="倒吊人 the hanged man 大阿卡纳 悬置 换位 牺牲 等待">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/hanged.jpg" alt="倒吊人牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XII</span>
+            <span class="card-name">倒吊人</span>
+            <span class="card-en">The Hanged Man</span>
+            <span class="card-keys"><span>悬置</span><span>换位</span><span>牺牲</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=death" data-suit="major" data-search="死神 death 大阿卡纳 结束 转化 断舍 重生">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/death.jpg" alt="死神牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XIII</span>
+            <span class="card-name">死神</span>
+            <span class="card-en">Death</span>
+            <span class="card-keys"><span>结束</span><span>转化</span><span>断舍</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=temperance" data-suit="major" data-search="节制 temperance 大阿卡纳 调和 节奏 中道 融合">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/temperance.jpg" alt="节制牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XIV</span>
+            <span class="card-name">节制</span>
+            <span class="card-en">Temperance</span>
+            <span class="card-keys"><span>调和</span><span>节奏</span><span>中道</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=devil" data-suit="major" data-search="恶魔 the devil 大阿卡纳 束缚 欲望 依赖 阴影">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/devil.jpg" alt="恶魔牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XV</span>
+            <span class="card-name">恶魔</span>
+            <span class="card-en">The Devil</span>
+            <span class="card-keys"><span>束缚</span><span>欲望</span><span>依赖</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=tower" data-suit="major" data-search="塔 the tower 大阿卡纳 崩塌 真相 突变 解放">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/tower.jpg" alt="塔牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XVI</span>
+            <span class="card-name">塔</span>
+            <span class="card-en">The Tower</span>
+            <span class="card-keys"><span>崩塌</span><span>真相</span><span>突变</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=star" data-suit="major" data-search="星星 the star 大阿卡纳 希望 疗愈 指引 坦露">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/star.jpg" alt="星星牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XVII</span>
+            <span class="card-name">星星</span>
+            <span class="card-en">The Star</span>
+            <span class="card-keys"><span>希望</span><span>疗愈</span><span>指引</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=moon" data-suit="major" data-search="月亮 the moon 大阿卡纳 迷雾 幻觉 恐惧 潜意识">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/moon.jpg" alt="月亮牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XVIII</span>
+            <span class="card-name">月亮</span>
+            <span class="card-en">The Moon</span>
+            <span class="card-keys"><span>迷雾</span><span>幻觉</span><span>恐惧</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=sun" data-suit="major" data-search="太阳 the sun 大阿卡纳 清晰 活力 成功 坦率">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/sun.jpg" alt="太阳牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XIX</span>
+            <span class="card-name">太阳</span>
+            <span class="card-en">The Sun</span>
+            <span class="card-keys"><span>清晰</span><span>活力</span><span>成功</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=judgement" data-suit="major" data-search="审判 judgement 大阿卡纳 召唤 清算 觉醒 回应">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/judgement.jpg" alt="审判牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XX</span>
+            <span class="card-name">审判</span>
+            <span class="card-en">Judgement</span>
+            <span class="card-keys"><span>召唤</span><span>清算</span><span>觉醒</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-major" href="./card.html?card=world" data-suit="major" data-search="世界 the world 大阿卡纳 完成 整合 圆满 新循环">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/world.jpg" alt="世界牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">大阿卡纳 XXI</span>
+            <span class="card-name">世界</span>
+            <span class="card-en">The World</span>
+            <span class="card-keys"><span>完成</span><span>整合</span><span>圆满</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-a" data-suit="wands" data-search="权杖首牌 ace of wands 权杖 新机会 灵感 行动冲动">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-a.jpg" alt="权杖首牌牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 首牌</span>
+            <span class="card-name">权杖首牌</span>
+            <span class="card-en">Ace of Wands</span>
+            <span class="card-keys"><span>新机会</span><span>灵感</span><span>行动冲动</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-2" data-suit="wands" data-search="权杖二 two of wands 权杖 规划 远见 方向">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-2.jpg" alt="权杖二牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 二</span>
+            <span class="card-name">权杖二</span>
+            <span class="card-en">Two of Wands</span>
+            <span class="card-keys"><span>规划</span><span>远见</span><span>方向</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-3" data-suit="wands" data-search="权杖三 three of wands 权杖 扩展 等待回报 视野">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-3.jpg" alt="权杖三牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 三</span>
+            <span class="card-name">权杖三</span>
+            <span class="card-en">Three of Wands</span>
+            <span class="card-keys"><span>扩展</span><span>等待回报</span><span>视野</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-4" data-suit="wands" data-search="权杖四 four of wands 权杖 稳定 庆祝 归属">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-4.jpg" alt="权杖四牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 四</span>
+            <span class="card-name">权杖四</span>
+            <span class="card-en">Four of Wands</span>
+            <span class="card-keys"><span>稳定</span><span>庆祝</span><span>归属</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-5" data-suit="wands" data-search="权杖五 five of wands 权杖 竞争 摩擦 混战">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-5.jpg" alt="权杖五牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 五</span>
+            <span class="card-name">权杖五</span>
+            <span class="card-en">Five of Wands</span>
+            <span class="card-keys"><span>竞争</span><span>摩擦</span><span>混战</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-6" data-suit="wands" data-search="权杖六 six of wands 权杖 认可 胜利 公开">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-6.jpg" alt="权杖六牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 六</span>
+            <span class="card-name">权杖六</span>
+            <span class="card-en">Six of Wands</span>
+            <span class="card-keys"><span>认可</span><span>胜利</span><span>公开</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-7" data-suit="wands" data-search="权杖七 seven of wands 权杖 防守 坚持 立场">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-7.jpg" alt="权杖七牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 七</span>
+            <span class="card-name">权杖七</span>
+            <span class="card-en">Seven of Wands</span>
+            <span class="card-keys"><span>防守</span><span>坚持</span><span>立场</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-8" data-suit="wands" data-search="权杖八 eight of wands 权杖 加速 消息 推进">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-8.jpg" alt="权杖八牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 八</span>
+            <span class="card-name">权杖八</span>
+            <span class="card-en">Eight of Wands</span>
+            <span class="card-keys"><span>加速</span><span>消息</span><span>推进</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-9" data-suit="wands" data-search="权杖九 nine of wands 权杖 韧性 疲惫 最后防线">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-9.jpg" alt="权杖九牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 九</span>
+            <span class="card-name">权杖九</span>
+            <span class="card-en">Nine of Wands</span>
+            <span class="card-keys"><span>韧性</span><span>疲惫</span><span>最后防线</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-10" data-suit="wands" data-search="权杖十 ten of wands 权杖 重负 责任 超载">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-10.jpg" alt="权杖十牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 十</span>
+            <span class="card-name">权杖十</span>
+            <span class="card-en">Ten of Wands</span>
+            <span class="card-keys"><span>重负</span><span>责任</span><span>超载</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-p" data-suit="wands" data-search="权杖侍从 page of wands 权杖 好奇 试探 新热情">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-p.jpg" alt="权杖侍从牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 侍从</span>
+            <span class="card-name">权杖侍从</span>
+            <span class="card-en">Page of Wands</span>
+            <span class="card-keys"><span>好奇</span><span>试探</span><span>新热情</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-n" data-suit="wands" data-search="权杖骑士 knight of wands 权杖 冲劲 行动 冒险">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-n.jpg" alt="权杖骑士牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 骑士</span>
+            <span class="card-name">权杖骑士</span>
+            <span class="card-en">Knight of Wands</span>
+            <span class="card-keys"><span>冲劲</span><span>行动</span><span>冒险</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-q" data-suit="wands" data-search="权杖王后 queen of wands 权杖 自信 感染力 热度">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-q.jpg" alt="权杖王后牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 王后</span>
+            <span class="card-name">权杖王后</span>
+            <span class="card-en">Queen of Wands</span>
+            <span class="card-keys"><span>自信</span><span>感染力</span><span>热度</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-wands" href="./card.html?card=wands-k" data-suit="wands" data-search="权杖国王 king of wands 权杖 领导 愿景 掌控">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/wands-k.jpg" alt="权杖国王牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">权杖 · 国王</span>
+            <span class="card-name">权杖国王</span>
+            <span class="card-en">King of Wands</span>
+            <span class="card-keys"><span>领导</span><span>愿景</span><span>掌控</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-a" data-suit="cups" data-search="圣杯首牌 ace of cups 圣杯 新情感 直觉 敞开">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-a.jpg" alt="圣杯首牌牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 首牌</span>
+            <span class="card-name">圣杯首牌</span>
+            <span class="card-en">Ace of Cups</span>
+            <span class="card-keys"><span>新情感</span><span>直觉</span><span>敞开</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-2" data-suit="cups" data-search="圣杯二 two of cups 圣杯 结盟 互相 对等">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-2.jpg" alt="圣杯二牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 二</span>
+            <span class="card-name">圣杯二</span>
+            <span class="card-en">Two of Cups</span>
+            <span class="card-keys"><span>结盟</span><span>互相</span><span>对等</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-3" data-suit="cups" data-search="圣杯三 three of cups 圣杯 友谊 共享 庆祝">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-3.jpg" alt="圣杯三牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 三</span>
+            <span class="card-name">圣杯三</span>
+            <span class="card-en">Three of Cups</span>
+            <span class="card-keys"><span>友谊</span><span>共享</span><span>庆祝</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-4" data-suit="cups" data-search="圣杯四 four of cups 圣杯 倦怠 错过 内省">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-4.jpg" alt="圣杯四牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 四</span>
+            <span class="card-name">圣杯四</span>
+            <span class="card-en">Four of Cups</span>
+            <span class="card-keys"><span>倦怠</span><span>错过</span><span>内省</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-5" data-suit="cups" data-search="圣杯五 five of cups 圣杯 失落 遗憾 执着">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-5.jpg" alt="圣杯五牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 五</span>
+            <span class="card-name">圣杯五</span>
+            <span class="card-en">Five of Cups</span>
+            <span class="card-keys"><span>失落</span><span>遗憾</span><span>执着</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-6" data-suit="cups" data-search="圣杯六 six of cups 圣杯 回忆 纯真 馈赠">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-6.jpg" alt="圣杯六牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 六</span>
+            <span class="card-name">圣杯六</span>
+            <span class="card-en">Six of Cups</span>
+            <span class="card-keys"><span>回忆</span><span>纯真</span><span>馈赠</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-7" data-suit="cups" data-search="圣杯七 seven of cups 圣杯 幻想 选项过多 迷雾">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-7.jpg" alt="圣杯七牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 七</span>
+            <span class="card-name">圣杯七</span>
+            <span class="card-en">Seven of Cups</span>
+            <span class="card-keys"><span>幻想</span><span>选项过多</span><span>迷雾</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-8" data-suit="cups" data-search="圣杯八 eight of cups 圣杯 离开 寻找 放下">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-8.jpg" alt="圣杯八牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 八</span>
+            <span class="card-name">圣杯八</span>
+            <span class="card-en">Eight of Cups</span>
+            <span class="card-keys"><span>离开</span><span>寻找</span><span>放下</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-9" data-suit="cups" data-search="圣杯九 nine of cups 圣杯 满足 如愿 享受">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-9.jpg" alt="圣杯九牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 九</span>
+            <span class="card-name">圣杯九</span>
+            <span class="card-en">Nine of Cups</span>
+            <span class="card-keys"><span>满足</span><span>如愿</span><span>享受</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-10" data-suit="cups" data-search="圣杯十 ten of cups 圣杯 圆满 家庭 和谐">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-10.jpg" alt="圣杯十牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 十</span>
+            <span class="card-name">圣杯十</span>
+            <span class="card-en">Ten of Cups</span>
+            <span class="card-keys"><span>圆满</span><span>家庭</span><span>和谐</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-p" data-suit="cups" data-search="圣杯侍从 page of cups 圣杯 敏感 直觉 初学">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-p.jpg" alt="圣杯侍从牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 侍从</span>
+            <span class="card-name">圣杯侍从</span>
+            <span class="card-en">Page of Cups</span>
+            <span class="card-keys"><span>敏感</span><span>直觉</span><span>初学</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-n" data-suit="cups" data-search="圣杯骑士 knight of cups 圣杯 浪漫 邀约 追随内心">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-n.jpg" alt="圣杯骑士牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 骑士</span>
+            <span class="card-name">圣杯骑士</span>
+            <span class="card-en">Knight of Cups</span>
+            <span class="card-keys"><span>浪漫</span><span>邀约</span><span>追随内心</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-q" data-suit="cups" data-search="圣杯王后 queen of cups 圣杯 共情 包容 直觉">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-q.jpg" alt="圣杯王后牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 王后</span>
+            <span class="card-name">圣杯王后</span>
+            <span class="card-en">Queen of Cups</span>
+            <span class="card-keys"><span>共情</span><span>包容</span><span>直觉</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-cups" href="./card.html?card=cups-k" data-suit="cups" data-search="圣杯国王 king of cups 圣杯 情绪成熟 稳定 掌舵">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/cups-k.jpg" alt="圣杯国王牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">圣杯 · 国王</span>
+            <span class="card-name">圣杯国王</span>
+            <span class="card-en">King of Cups</span>
+            <span class="card-keys"><span>情绪成熟</span><span>稳定</span><span>掌舵</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-a" data-suit="swords" data-search="宝剑首牌 ace of swords 宝剑 真相 决断 清晰">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-a.jpg" alt="宝剑首牌牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 首牌</span>
+            <span class="card-name">宝剑首牌</span>
+            <span class="card-en">Ace of Swords</span>
+            <span class="card-keys"><span>真相</span><span>决断</span><span>清晰</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-2" data-suit="swords" data-search="宝剑二 two of swords 宝剑 僵持 回避 暂时平衡">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-2.jpg" alt="宝剑二牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 二</span>
+            <span class="card-name">宝剑二</span>
+            <span class="card-en">Two of Swords</span>
+            <span class="card-keys"><span>僵持</span><span>回避</span><span>暂时平衡</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-3" data-suit="swords" data-search="宝剑三 three of swords 宝剑 伤心 刺痛 真相">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-3.jpg" alt="宝剑三牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 三</span>
+            <span class="card-name">宝剑三</span>
+            <span class="card-en">Three of Swords</span>
+            <span class="card-keys"><span>伤心</span><span>刺痛</span><span>真相</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-4" data-suit="swords" data-search="宝剑四 four of swords 宝剑 休息 恢复 暂停">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-4.jpg" alt="宝剑四牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 四</span>
+            <span class="card-name">宝剑四</span>
+            <span class="card-en">Four of Swords</span>
+            <span class="card-keys"><span>休息</span><span>恢复</span><span>暂停</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-5" data-suit="swords" data-search="宝剑五 five of swords 宝剑 争执 得失 代价">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-5.jpg" alt="宝剑五牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 五</span>
+            <span class="card-name">宝剑五</span>
+            <span class="card-en">Five of Swords</span>
+            <span class="card-keys"><span>争执</span><span>得失</span><span>代价</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-6" data-suit="swords" data-search="宝剑六 six of swords 宝剑 过渡 离开 疗愈">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-6.jpg" alt="宝剑六牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 六</span>
+            <span class="card-name">宝剑六</span>
+            <span class="card-en">Six of Swords</span>
+            <span class="card-keys"><span>过渡</span><span>离开</span><span>疗愈</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-7" data-suit="swords" data-search="宝剑七 seven of swords 宝剑 策略 隐瞒 独行">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-7.jpg" alt="宝剑七牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 七</span>
+            <span class="card-name">宝剑七</span>
+            <span class="card-en">Seven of Swords</span>
+            <span class="card-keys"><span>策略</span><span>隐瞒</span><span>独行</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-8" data-suit="swords" data-search="宝剑八 eight of swords 宝剑 受限 自缚 恐惧">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-8.jpg" alt="宝剑八牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 八</span>
+            <span class="card-name">宝剑八</span>
+            <span class="card-en">Eight of Swords</span>
+            <span class="card-keys"><span>受限</span><span>自缚</span><span>恐惧</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-9" data-suit="swords" data-search="宝剑九 nine of swords 宝剑 焦虑 失眠 内耗">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-9.jpg" alt="宝剑九牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 九</span>
+            <span class="card-name">宝剑九</span>
+            <span class="card-en">Nine of Swords</span>
+            <span class="card-keys"><span>焦虑</span><span>失眠</span><span>内耗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-10" data-suit="swords" data-search="宝剑十 ten of swords 宝剑 终结 触底 放下">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-10.jpg" alt="宝剑十牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 十</span>
+            <span class="card-name">宝剑十</span>
+            <span class="card-en">Ten of Swords</span>
+            <span class="card-keys"><span>终结</span><span>触底</span><span>放下</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-p" data-suit="swords" data-search="宝剑侍从 page of swords 宝剑 敏锐 好奇 观察">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-p.jpg" alt="宝剑侍从牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 侍从</span>
+            <span class="card-name">宝剑侍从</span>
+            <span class="card-en">Page of Swords</span>
+            <span class="card-keys"><span>敏锐</span><span>好奇</span><span>观察</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-n" data-suit="swords" data-search="宝剑骑士 knight of swords 宝剑 迅猛 直率 冲锋">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-n.jpg" alt="宝剑骑士牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 骑士</span>
+            <span class="card-name">宝剑骑士</span>
+            <span class="card-en">Knight of Swords</span>
+            <span class="card-keys"><span>迅猛</span><span>直率</span><span>冲锋</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-q" data-suit="swords" data-search="宝剑王后 queen of swords 宝剑 理性 界限 清醒">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-q.jpg" alt="宝剑王后牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 王后</span>
+            <span class="card-name">宝剑王后</span>
+            <span class="card-en">Queen of Swords</span>
+            <span class="card-keys"><span>理性</span><span>界限</span><span>清醒</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-swords" href="./card.html?card=swords-k" data-suit="swords" data-search="宝剑国王 king of swords 宝剑 权威 逻辑 公正">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/swords-k.jpg" alt="宝剑国王牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">宝剑 · 国王</span>
+            <span class="card-name">宝剑国王</span>
+            <span class="card-en">King of Swords</span>
+            <span class="card-keys"><span>权威</span><span>逻辑</span><span>公正</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-a" data-suit="pentacles" data-search="星币首牌 ace of pentacles 星币 机会 资源 落地">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-a.jpg" alt="星币首牌牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 首牌</span>
+            <span class="card-name">星币首牌</span>
+            <span class="card-en">Ace of Pentacles</span>
+            <span class="card-keys"><span>机会</span><span>资源</span><span>落地</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-2" data-suit="pentacles" data-search="星币二 two of pentacles 星币 平衡 兼顾 灵活">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-2.jpg" alt="星币二牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 二</span>
+            <span class="card-name">星币二</span>
+            <span class="card-en">Two of Pentacles</span>
+            <span class="card-keys"><span>平衡</span><span>兼顾</span><span>灵活</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-3" data-suit="pentacles" data-search="星币三 three of pentacles 星币 协作 技艺 认可">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-3.jpg" alt="星币三牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 三</span>
+            <span class="card-name">星币三</span>
+            <span class="card-en">Three of Pentacles</span>
+            <span class="card-keys"><span>协作</span><span>技艺</span><span>认可</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-4" data-suit="pentacles" data-search="星币四 four of pentacles 星币 守成 占有 控制">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-4.jpg" alt="星币四牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 四</span>
+            <span class="card-name">星币四</span>
+            <span class="card-en">Four of Pentacles</span>
+            <span class="card-keys"><span>守成</span><span>占有</span><span>控制</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-5" data-suit="pentacles" data-search="星币五 five of pentacles 星币 匮乏 困顿 求助">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-5.jpg" alt="星币五牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 五</span>
+            <span class="card-name">星币五</span>
+            <span class="card-en">Five of Pentacles</span>
+            <span class="card-keys"><span>匮乏</span><span>困顿</span><span>求助</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-6" data-suit="pentacles" data-search="星币六 six of pentacles 星币 给予 接受 流动">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-6.jpg" alt="星币六牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 六</span>
+            <span class="card-name">星币六</span>
+            <span class="card-en">Six of Pentacles</span>
+            <span class="card-keys"><span>给予</span><span>接受</span><span>流动</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-7" data-suit="pentacles" data-search="星币七 seven of pentacles 星币 投入 等待 评估">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-7.jpg" alt="星币七牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 七</span>
+            <span class="card-name">星币七</span>
+            <span class="card-en">Seven of Pentacles</span>
+            <span class="card-keys"><span>投入</span><span>等待</span><span>评估</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-8" data-suit="pentacles" data-search="星币八 eight of pentacles 星币 精进 专注 重复">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-8.jpg" alt="星币八牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 八</span>
+            <span class="card-name">星币八</span>
+            <span class="card-en">Eight of Pentacles</span>
+            <span class="card-keys"><span>精进</span><span>专注</span><span>重复</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-9" data-suit="pentacles" data-search="星币九 nine of pentacles 星币 自足 成果 享受">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-9.jpg" alt="星币九牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 九</span>
+            <span class="card-name">星币九</span>
+            <span class="card-en">Nine of Pentacles</span>
+            <span class="card-keys"><span>自足</span><span>成果</span><span>享受</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-10" data-suit="pentacles" data-search="星币十 ten of pentacles 星币 稳固 传承 家业">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-10.jpg" alt="星币十牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 十</span>
+            <span class="card-name">星币十</span>
+            <span class="card-en">Ten of Pentacles</span>
+            <span class="card-keys"><span>稳固</span><span>传承</span><span>家业</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-p" data-suit="pentacles" data-search="星币侍从 page of pentacles 星币 学习 务实 起步">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-p.jpg" alt="星币侍从牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 侍从</span>
+            <span class="card-name">星币侍从</span>
+            <span class="card-en">Page of Pentacles</span>
+            <span class="card-keys"><span>学习</span><span>务实</span><span>起步</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-n" data-suit="pentacles" data-search="星币骑士 knight of pentacles 星币 稳健 坚持 可靠">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-n.jpg" alt="星币骑士牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 骑士</span>
+            <span class="card-name">星币骑士</span>
+            <span class="card-en">Knight of Pentacles</span>
+            <span class="card-keys"><span>稳健</span><span>坚持</span><span>可靠</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-q" data-suit="pentacles" data-search="星币王后 queen of pentacles 星币 滋养 务实 丰足">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-q.jpg" alt="星币王后牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 王后</span>
+            <span class="card-name">星币王后</span>
+            <span class="card-en">Queen of Pentacles</span>
+            <span class="card-keys"><span>滋养</span><span>务实</span><span>丰足</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card-item suit-pentacles" href="./card.html?card=pentacles-k" data-suit="pentacles" data-search="星币国王 king of pentacles 星币 成就 掌控 稳固">
+            <span class="card-thumb-wrap"><img class="card-thumb" src="./assets/cards/pentacles-k.jpg" alt="星币国王牌面" width="244" height="419" loading="lazy" decoding="async"></span>
+            <span class="card-num">星币 · 国王</span>
+            <span class="card-name">星币国王</span>
+            <span class="card-en">King of Pentacles</span>
+            <span class="card-keys"><span>成就</span><span>掌控</span><span>稳固</span></span>
+          </a>
+        </li>
+      </ul>
+      <div class="empty-state" id="empty-state" data-state="empty" hidden>
+        <h2>没有找到匹配的牌</h2>
+        <p>换个关键词试试，或者点「全部」看完整牌库。</p>
+      </div>
+    </main>
+    <nav class="tabbar" aria-label="底部导航">
+    <a href="./overview.html"><span class="tab-glyph" aria-hidden="true">纲</span>总论</a>
+    <a href="./index.html" aria-current="page"><span class="tab-glyph" aria-hidden="true">牌</span>牌库</a>
+    <a href="./spreads.html"><span class="tab-glyph" aria-hidden="true">阵</span>牌阵</a>
+    <a href="./notes.html"><span class="tab-glyph" aria-hidden="true">记</span>笔记</a>
+    <a href="./backup.html"><span class="tab-glyph" aria-hidden="true">存</span>备份</a>
+    </nav>
+    <script>
+      (function () {
+        var input = document.getElementById("card-search");
+        var chips = document.querySelectorAll(".chip");
+        var items = document.querySelectorAll(".card-item");
+        var count = document.getElementById("result-count");
+        var empty = document.getElementById("empty-state");
+        var active = "all";
+        function apply() {
+          var q = input.value.trim().toLowerCase();
+          var shown = 0;
+          for (var i = 0; i < items.length; i++) {
+            var el = items[i];
+            var suitOk = active === "all" || el.getAttribute("data-suit") === active;
+            var textOk = !q || (el.getAttribute("data-search") || "").indexOf(q) !== -1;
+            var visible = suitOk && textOk;
+            el.parentNode.hidden = !visible;
+            if (visible) shown++;
+          }
+          count.textContent = "共 " + shown + " 张";
+          empty.hidden = shown !== 0;
+        }
+        input.addEventListener("input", apply);
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].addEventListener("click", function () {
+            active = this.getAttribute("data-filter");
+            for (var j = 0; j < chips.length; j++) {
+              chips[j].setAttribute("aria-pressed", chips[j] === this ? "true" : "false");
+            }
+            apply();
+          });
+        }
+      })();
+    </script>
+    <script src="./annotate.js"></script>
+  </body>
+</html>

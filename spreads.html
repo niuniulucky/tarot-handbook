@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2eada" />
+    <title>牌阵 · 塔罗学习手册</title>
+    <link rel="stylesheet" href="./theme.css" />
+  </head>
+  <body data-page-id="spreads">
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">塔罗学习手册</span>
+        <span class="brand-sub">Tarot</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./overview.html">总论</a>
+        <a href="./index.html">牌库</a>
+        <a href="./spreads.html" aria-current="page">牌阵</a>
+        <a href="./notes.html">笔记</a>
+        <a href="./backup.html">备份</a>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section class="page-head">
+        <span class="eyebrow">5 个常用牌阵 + 自定义牌阵</span>
+        <h1>牌阵</h1>
+        <p class="lede">每个牌阵的牌位定义都在这里固定下来。先弄清每个位置在问什么，再谈解牌——顺序反了，解读就会漂。</p>
+      </section>
+      <div class="spread-list">
+        <details class="spread-item">
+          <summary data-anchor-id="spreads.toggle-single">
+            <span>
+              <span class="spread-name">单张牌</span>
+              <span class="spread-meta">1 张 · 每日指引 / 单一问题</span>
+            </span>
+            <span class="spread-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="spread-body">
+            <p>最基础也最实用的牌阵。适合每日抽牌、快速确认当下状态，或者在信息不足时先拿到一个核心提示。</p>
+            <ol class="position-list">
+              <li><span><span class="position-name">核心状态</span><span class="position-desc">此刻最需要被看见的那件事。不必追问细节，先接住这一个词。</span></span></li>
+            </ol>
+            <div class="spread-draw" data-spread="single">
+              <p class="spread-layout"><span class="layout-kicker">怎么摆</span>一张牌，放在面前。</p>
+              <div class="spread-board" data-role="board"></div>
+              <div class="btn-row spread-actions">
+                <button class="btn btn-primary" type="button" data-act="random">随机抽牌</button>
+                <button class="btn" type="button" data-act="manual" aria-pressed="false">手动选牌</button>
+                <button class="btn" type="button" data-act="reset">清空</button>
+              </div>
+              <p class="spread-status" data-role="status" aria-live="polite"></p>
+              <div class="spread-reading" data-role="reading" hidden></div>
+              <div class="spread-observe" data-role="observe" hidden></div>
+            </div>
+          </div>
+        </details>
+        <details class="spread-item">
+          <summary data-anchor-id="spreads.toggle-three-time">
+            <span>
+              <span class="spread-name">三张时间流</span>
+              <span class="spread-meta">3 张 · 过去 / 现在 / 未来</span>
+            </span>
+            <span class="spread-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="spread-body">
+            <p>最经典的入门牌阵。它的价值不在于「预测」，而在于把一件事放进时间轴里，看清它是怎么走到今天的。</p>
+            <ol class="position-list">
+              <li><span><span class="position-name">过去</span><span class="position-desc">形成当前局面的原因，或者已经发生、仍在影响你的事。</span></span></li>
+              <li><span><span class="position-name">现在</span><span class="position-desc">当下的真实状态，包括你还没承认的部分。</span></span></li>
+              <li><span><span class="position-name">未来</span><span class="position-desc">按当前趋势推演下去会走向哪里——注意，是趋势，不是定论。</span></span></li>
+            </ol>
+            <div class="spread-draw" data-spread="three-time">
+              <p class="spread-layout"><span class="layout-kicker">怎么摆</span>三张从左到右排开：过去、现在、未来。</p>
+              <div class="spread-board" data-role="board"></div>
+              <div class="btn-row spread-actions">
+                <button class="btn btn-primary" type="button" data-act="random">随机抽牌</button>
+                <button class="btn" type="button" data-act="manual" aria-pressed="false">手动选牌</button>
+                <button class="btn" type="button" data-act="reset">清空</button>
+              </div>
+              <p class="spread-status" data-role="status" aria-live="polite"></p>
+              <div class="spread-reading" data-role="reading" hidden></div>
+              <div class="spread-observe" data-role="observe" hidden></div>
+            </div>
+          </div>
+        </details>
+        <details class="spread-item">
+          <summary data-anchor-id="spreads.toggle-two-path">
+            <span>
+              <span class="spread-name">二选一</span>
+              <span class="spread-meta">4 张 · 现状 / 选项 A / 选项 B / 建议</span>
+            </span>
+            <span class="spread-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="spread-body">
+            <p>面对两个都说得通的选择时用。它不替你决定，而是把两条路各自的走向摊开，让你看清代价。</p>
+            <ol class="position-list">
+              <li><span><span class="position-name">现状</span><span class="position-desc">你此刻真实的处境与心态。</span></span></li>
+              <li><span><span class="position-name">选项 A 的走向</span><span class="position-desc">选 A 之后大概会遇到什么。</span></span></li>
+              <li><span><span class="position-name">选项 B 的走向</span><span class="position-desc">选 B 之后大概会遇到什么。</span></span></li>
+              <li><span><span class="position-name">建议</span><span class="position-desc">综合两边之后，牌面提示的取舍方向。</span></span></li>
+            </ol>
+            <div class="spread-draw" data-spread="two-path">
+              <p class="spread-layout"><span class="layout-kicker">怎么摆</span>现状放最左；A、B 两张并排放中间；建议放最右。</p>
+              <div class="spread-board" data-role="board"></div>
+              <div class="btn-row spread-actions">
+                <button class="btn btn-primary" type="button" data-act="random">随机抽牌</button>
+                <button class="btn" type="button" data-act="manual" aria-pressed="false">手动选牌</button>
+                <button class="btn" type="button" data-act="reset">清空</button>
+              </div>
+              <p class="spread-status" data-role="status" aria-live="polite"></p>
+              <div class="spread-reading" data-role="reading" hidden></div>
+              <div class="spread-observe" data-role="observe" hidden></div>
+            </div>
+          </div>
+        </details>
+        <details class="spread-item">
+          <summary data-anchor-id="spreads.toggle-celtic-cross">
+            <span>
+              <span class="spread-name">凯尔特十字</span>
+              <span class="spread-meta">10 张 · 全面分析</span>
+            </span>
+            <span class="spread-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="spread-body">
+            <p>信息量最大的经典牌阵，适合重大议题。牌位多、关系复杂，建议在熟悉单张牌意之后再练。</p>
+            <ol class="position-list">
+              <li><span><span class="position-name">现状</span><span class="position-desc">问题的核心，此刻的真实状态。</span></span></li>
+              <li><span><span class="position-name">阻碍或助力</span><span class="position-desc">横在面前的那股力量，可能是阻力，也可能是推力。</span></span></li>
+              <li><span><span class="position-name">根源</span><span class="position-desc">潜意识里的动因，或者事情更深的来处。</span></span></li>
+              <li><span><span class="position-name">过去</span><span class="position-desc">刚刚过去、仍在影响现在的事。</span></span></li>
+              <li><span><span class="position-name">目标或理想</span><span class="position-desc">你希望达成的样子，或者意识层面的追求。</span></span></li>
+              <li><span><span class="position-name">近期未来</span><span class="position-desc">接下来一段时间会浮现的状况。</span></span></li>
+              <li><span><span class="position-name">自我态度</span><span class="position-desc">你怎么看自己，在这件事里你扮演什么角色。</span></span></li>
+              <li><span><span class="position-name">环境与他人</span><span class="position-desc">外部的人和条件如何作用于你。</span></span></li>
+              <li><span><span class="position-name">希望与恐惧</span><span class="position-desc">你最期待、也最害怕的那个结果。</span></span></li>
+              <li><span><span class="position-name">最终走向</span><span class="position-desc">所有因素叠加之后的趋势。</span></span></li>
+            </ol>
+            <div class="spread-draw" data-spread="celtic-cross">
+              <p class="spread-layout"><span class="layout-kicker">怎么摆</span>1 放中心；2 顺时针旋转 90° 横放、压在 1 上（正位牌顶朝右，若抽到逆位则牌顶朝左）；3 在下方，4 在左，5 在上，6 在右；7–10 依次排在右侧一列，从下往上。</p>
+              <div class="spread-board" data-role="board"></div>
+              <div class="btn-row spread-actions">
+                <button class="btn btn-primary" type="button" data-act="random">随机抽牌</button>
+                <button class="btn" type="button" data-act="manual" aria-pressed="false">手动选牌</button>
+                <button class="btn" type="button" data-act="reset">清空</button>
+              </div>
+              <p class="spread-status" data-role="status" aria-live="polite"></p>
+              <div class="spread-reading" data-role="reading" hidden></div>
+              <div class="spread-observe" data-role="observe" hidden></div>
+            </div>
+          </div>
+        </details>
+        <details class="spread-item">
+          <summary data-anchor-id="spreads.toggle-relation">
+            <span>
+              <span class="spread-name">关系牌阵</span>
+              <span class="spread-meta">4 张 · 你 / 对方 / 关系现状 / 建议</span>
+            </span>
+            <span class="spread-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="spread-body">
+            <p>用于理解一段关系，而不是判断「他爱不爱我」。牌面呈现的是双方各自的状态，以及关系本身的质地。</p>
+            <ol class="position-list">
+              <li><span><span class="position-name">你的状态</span><span class="position-desc">你在这段关系里的真实感受与位置。</span></span></li>
+              <li><span><span class="position-name">对方的状态</span><span class="position-desc">对方此刻的处境与心态。</span></span></li>
+              <li><span><span class="position-name">关系的现状</span><span class="position-desc">两个人之间实际在发生什么。</span></span></li>
+              <li><span><span class="position-name">建议</span><span class="position-desc">牌面提示你可以调整的方向。</span></span></li>
+            </ol>
+            <div class="spread-draw" data-spread="relation">
+              <p class="spread-layout"><span class="layout-kicker">怎么摆</span>四张横排：你、对方、关系现状、建议。</p>
+              <div class="spread-board" data-role="board"></div>
+              <div class="btn-row spread-actions">
+                <button class="btn btn-primary" type="button" data-act="random">随机抽牌</button>
+                <button class="btn" type="button" data-act="manual" aria-pressed="false">手动选牌</button>
+                <button class="btn" type="button" data-act="reset">清空</button>
+              </div>
+              <p class="spread-status" data-role="status" aria-live="polite"></p>
+              <div class="spread-reading" data-role="reading" hidden></div>
+              <div class="spread-observe" data-role="observe" hidden></div>
+            </div>
+          </div>
+        </details>
+        <details class="spread-item">
+          <summary data-anchor-id="spreads.toggle-custom">
+            <span>
+              <span class="spread-name">自定义牌阵</span>
+              <span class="spread-meta">自由提问 · 几个问题、每题几张，都由你定</span>
+            </span>
+            <span class="spread-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="spread-body">
+            <p>实际占卜时，问题很少正好套进固定牌阵。把你想问的逐条写下来，每条决定抽几张牌：一个问题一张就是看核心，想看得细一点就加到两三张。</p>
+            <div class="custom-editor">
+              <label class="custom-title-label" for="custom-title-input">这组牌在看什么（存进笔记后就是这条记录的标题）</label>
+              <input class="custom-title" id="custom-title-input" data-role="custom-title" type="text" maxlength="60" placeholder="例如：和他的关系走向 / 这份工作要不要换" autocomplete="off" />
+              <div class="btn-row">
+                <button class="btn" type="button" data-act="add-q">+ 添加问题</button>
+              </div>
+              <p class="custom-total" data-role="custom-total"></p>
+              <p class="custom-hint" data-role="custom-hint"></p>
+            </div>
+            <div class="spread-draw" data-spread="custom">
+              <p class="spread-layout"><span class="layout-kicker">怎么用</span>一条问题一张卡：上面写问题、定张数，中间抽牌，下面写你的解读。改动张数或删掉某条，不会影响其它问题已经抽好的牌。</p>
+              <div class="spread-board" data-role="board"></div>
+              <div class="btn-row spread-actions">
+                <button class="btn btn-primary" type="button" data-act="random">随机抽牌</button>
+                <button class="btn" type="button" data-act="manual" aria-pressed="false">手动选牌</button>
+                <button class="btn" type="button" data-act="reset">清空</button>
+              </div>
+              <p class="spread-status" data-role="status" aria-live="polite"></p>
+              <div class="spread-reading" data-role="reading" hidden></div>
+              <div class="spread-observe" data-role="observe" hidden></div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <hr class="rule" />
+      <section class="section">
+        <h2 class="section-title">怎么用这些牌阵</h2>
+        <p>先从单张牌和三张时间流练起，把 78 张牌的基本含义过一遍。二选一和关系牌阵适合在具体困惑上练手，凯尔特十字放到最后——它对牌意熟练度的要求高很多。</p>
+        <p>解牌时先看牌位，再看牌。同一张牌放在「阻碍」和放在「目标」里，说的完全是两件事。</p>
+      </section>
+    </main>
+    <nav class="tabbar" aria-label="底部导航">
+    <a href="./overview.html"><span class="tab-glyph" aria-hidden="true">纲</span>总论</a>
+    <a href="./index.html"><span class="tab-glyph" aria-hidden="true">牌</span>牌库</a>
+    <a href="./spreads.html" aria-current="page"><span class="tab-glyph" aria-hidden="true">阵</span>牌阵</a>
+    <a href="./notes.html"><span class="tab-glyph" aria-hidden="true">记</span>笔记</a>
+    <a href="./backup.html"><span class="tab-glyph" aria-hidden="true">存</span>备份</a>
+    </nav>
+    <script src="./data.js"></script>
+    <script src="./spread.js"></script>
+    <script src="./annotate.js"></script>
+  </body>
+</html>

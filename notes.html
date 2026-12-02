@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2eada" />
+    <title>学习笔记 · 塔罗学习手册</title>
+    <link rel="stylesheet" href="./theme.css" />
+  </head>
+  <body data-page-id="notes">
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">塔罗学习手册</span>
+        <span class="brand-sub">Tarot</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./overview.html">总论</a>
+        <a href="./index.html">牌库</a>
+        <a href="./spreads.html">牌阵</a>
+        <a href="./notes.html" aria-current="page">笔记</a>
+        <a href="./backup.html">备份</a>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section class="page-head">
+        <span class="eyebrow">不针对某一张牌</span>
+        <h1>学习笔记</h1>
+        <p class="lede">整副牌的通则、解牌心得、案例复盘都记在这里。输入即自动保存，只存在这台设备上。</p>
+      </section>
+      <section class="section spread-log-section">
+        <div class="log-section-head">
+          <h2 class="section-title">牌阵记录</h2>
+          <button class="btn log-manage-btn" type="button" id="log-manage" data-anchor-id="notes.log-manage">管理</button>
+        </div>
+        <p class="spread-log-intro">在牌阵页抽满后点「存入笔记」，会连当时的解析一起存到这里。点开可以回看，也可以补几句自己的话。</p>
+        <div class="log-bulk-bar" id="log-bulk-bar" hidden>
+          <label class="log-pick-all"><input type="checkbox" id="log-pick-all"> 全选</label>
+          <button class="btn btn-danger" type="button" id="log-bulk-del">删除所选</button>
+          <button class="btn" type="button" id="log-bulk-cancel">完成</button>
+        </div>
+        <ul class="spread-log-list" id="spread-log-list"></ul>
+        <div class="empty-state" id="spread-log-empty" data-state="empty" hidden>
+          <h2>还没有牌阵记录</h2>
+          <p>去「牌阵」页抽一次，点「存入笔记」后会出现在这里。</p>
+        </div>
+      </section>
+      <div class="notes-layout">
+        <div class="note-list-wrap">
+          <div class="btn-row" style="margin-bottom:0.75rem">
+            <button class="btn btn-primary" type="button" id="new-note" data-anchor-id="notes.new">新建笔记</button>
+          </div>
+          <ul class="note-list" id="note-list"></ul>
+          <div class="empty-state" id="note-empty" data-state="empty" hidden>
+            <h2>还没有笔记</h2>
+            <p>点「新建笔记」开始记录。</p>
+          </div>
+        </div>
+        <div class="section" id="note-panel" hidden>
+          <div class="note-editor">
+            <label for="note-title">标题</label>
+            <input id="note-title" type="text" placeholder="给这条笔记起个名字" style="padding:0.6rem 0.75rem;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);width:100%" />
+            <label for="note-body">内容</label>
+            <textarea id="note-body" data-anchor-id="notes.editor" placeholder="写点什么…" style="min-height:16rem"></textarea>
+            <p class="save-status" id="note-status" data-state="default" aria-live="polite"></p>
+            <div class="btn-row">
+              <button class="btn" type="button" id="delete-note">删除这条</button>
+            </div>
+          </div>
+        </div>
+        <div class="empty-state" id="note-hint" data-state="default">
+          <h2>选一条笔记开始编辑</h2>
+          <p>所有内容保存在浏览器本地，不会上传到任何服务器。</p>
+        </div>
+      </div>
+    </main>
+    <nav class="tabbar" aria-label="底部导航">
+    <a href="./overview.html"><span class="tab-glyph" aria-hidden="true">纲</span>总论</a>
+    <a href="./index.html"><span class="tab-glyph" aria-hidden="true">牌</span>牌库</a>
+    <a href="./spreads.html"><span class="tab-glyph" aria-hidden="true">阵</span>牌阵</a>
+    <a href="./notes.html" aria-current="page"><span class="tab-glyph" aria-hidden="true">记</span>笔记</a>
+    <a href="./backup.html"><span class="tab-glyph" aria-hidden="true">存</span>备份</a>
+    </nav>
+    <script src="./data.js"></script>
+    <script src="./spread.js"></script>
+    <script>
+      (function () {
+        var KEY = "tarot.notes.v1";
+        var list = document.getElementById("note-list");
+        var emptyBox = document.getElementById("note-empty");
+        var panel = document.getElementById("note-panel");
+        var hint = document.getElementById("note-hint");
+        var titleEl = document.getElementById("note-title");
+        var bodyEl = document.getElementById("note-body");
+        var status = document.getElementById("note-status");
+        var currentId = null;
+
+        function load() {
+          try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+        }
+        function save(data) {
+          try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (e) { return false; }
+        }
+        function fmt(ts) {
+          var d = new Date(ts);
+          var p = function (n) { return n < 10 ? "0" + n : "" + n; };
+          return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + p(d.getHours()) + ":" + p(d.getMinutes());
+        }
+        function render() {
+          var data = load();
+          list.innerHTML = "";
+          data.sort(function (a, b) { return b.updated - a.updated; });
+          for (var i = 0; i < data.length; i++) {
+            var n = data[i];
+            var li = document.createElement("li");
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.setAttribute("data-id", n.id);
+            if (n.id === currentId) btn.setAttribute("aria-current", "true");
+            var t = document.createElement("span");
+            t.className = "note-title";
+            t.textContent = n.title || "无标题笔记";
+            var tm = document.createElement("span");
+            tm.className = "note-time";
+            tm.textContent = fmt(n.updated);
+            btn.appendChild(t);
+            btn.appendChild(tm);
+            btn.addEventListener("click", function () { open(this.getAttribute("data-id")); });
+            li.appendChild(btn);
+            list.appendChild(li);
+          }
+          emptyBox.hidden = data.length !== 0;
+        }
+        function open(id) {
+          var data = load();
+          var found = null;
+          for (var i = 0; i < data.length; i++) { if (data[i].id === id) { found = data[i]; break; } }
+          if (!found) return;
+          currentId = id;
+          titleEl.value = found.title;
+          bodyEl.value = found.body;
+          panel.hidden = false;
+          hint.hidden = true;
+          status.textContent = "最后编辑 " + fmt(found.updated);
+          status.setAttribute("data-state", "default");
+          render();
+        }
+        var timer = null;
+        function persist() {
+          if (!currentId) return;
+          status.textContent = "正在保存…";
+          status.setAttribute("data-state", "loading");
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            var data = load();
+            for (var i = 0; i < data.length; i++) {
+              if (data[i].id === currentId) {
+                data[i].title = titleEl.value;
+                data[i].body = bodyEl.value;
+                data[i].updated = Date.now();
+              }
+            }
+            if (save(data)) {
+              status.textContent = "已保存到本机";
+              status.setAttribute("data-state", "complete");
+            } else {
+              status.textContent = "保存失败，可能是存储空间已满";
+              status.setAttribute("data-state", "error");
+            }
+            render();
+          }, 400);
+        }
+        titleEl.addEventListener("input", persist);
+        bodyEl.addEventListener("input", persist);
+        document.getElementById("new-note").addEventListener("click", function () {
+          var data = load();
+          var n = { id: "n" + Date.now(), title: "", body: "", updated: Date.now() };
+          data.push(n);
+          save(data);
+          open(n.id);
+          titleEl.focus();
+        });
+        document.getElementById("delete-note").addEventListener("click", function () {
+          if (!currentId) return;
+          if (!confirm("删除这条笔记？删除后无法恢复。")) return;
+          var data = load().filter(function (n) { return n.id !== currentId; });
+          save(data);
+          currentId = null;
+          panel.hidden = true;
+          hint.hidden = false;
+          render();
+        });
+        render();
+      })();
+    </script>
+    <script src="./annotate.js"></script>
+  </body>
+</html>

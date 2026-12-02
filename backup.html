@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2eada" />
+    <title>备份与导出 · 塔罗学习手册</title>
+    <link rel="stylesheet" href="./theme.css" />
+  </head>
+  <body data-page-id="backup">
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">塔罗学习手册</span>
+        <span class="brand-sub">Tarot</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./overview.html">总论</a>
+        <a href="./index.html">牌库</a>
+        <a href="./spreads.html">牌阵</a>
+        <a href="./notes.html">笔记</a>
+        <a href="./backup.html" aria-current="page">备份</a>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section class="page-head">
+        <span class="eyebrow">数据只在你手上</span>
+        <h1>备份与导出</h1>
+        <p class="lede">所有笔记都存在这台设备的浏览器里，不上传服务器。换设备、清缓存前，先导出一份备份。</p>
+      </section>
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-value" id="stat-notes">0</span><span class="stat-label">条通用笔记</span></div>
+        <div class="stat"><span class="stat-value" id="stat-cardnotes">0</span><span class="stat-label">张牌有笔记</span></div>
+        <div class="stat"><span class="stat-value" id="stat-chars">0</span><span class="stat-label">总字数</span></div>
+        <div class="stat"><span class="stat-value" id="stat-spreads">0</span><span class="stat-label">次牌阵记录</span></div>
+        <div class="stat"><span class="stat-value" id="stat-annot">0</span><span class="stat-label">条标注与便签</span></div>
+        <div class="stat"><span class="stat-value">78</span><span class="stat-label">张牌已内置</span></div>
+      </div>
+      <section class="section">
+        <h2 class="section-title">备份文件</h2>
+        <p>导出一个 JSON 文件，包含通用笔记、每张牌的笔记、全部牌阵记录，以及所有文字标注和便签。换设备、换网址时，在新地址打开本页导入即可恢复。</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" id="export-json" data-anchor-id="backup.export">导出备份文件</button>
+          <button class="btn" type="button" id="import-json">导入备份文件</button>
+          <input class="file-input" id="import-file" type="file" accept="application/json,.json" />
+        </div>
+        <p class="save-status" id="backup-status" data-state="default" aria-live="polite"></p>
+      </section>
+      <section class="section">
+        <h2 class="section-title">导出成文档</h2>
+        <p>要把笔记发给别人或者存档，可以用浏览器的打印功能存成 PDF。图片和 Word 后续会补上。</p>
+        <div class="btn-row">
+          <button class="btn" type="button" id="print-pdf">打印 / 存为 PDF</button>
+        </div>
+      </section>
+      <section class="section">
+        <h2 class="section-title">关于「零成本」</h2>
+        <p>这个工具不调用任何在线模型，牌意和牌阵都是内置的固定内容，所以运行不需要花钱。代价是数据不跨设备同步——这也意味着不同的人各自用各自的，笔记天然不会串。</p>
+      </section>
+    </main>
+    <nav class="tabbar" aria-label="底部导航">
+    <a href="./overview.html"><span class="tab-glyph" aria-hidden="true">纲</span>总论</a>
+    <a href="./index.html"><span class="tab-glyph" aria-hidden="true">牌</span>牌库</a>
+    <a href="./spreads.html"><span class="tab-glyph" aria-hidden="true">阵</span>牌阵</a>
+    <a href="./notes.html"><span class="tab-glyph" aria-hidden="true">记</span>笔记</a>
+    <a href="./backup.html" aria-current="page"><span class="tab-glyph" aria-hidden="true">存</span>备份</a>
+    </nav>
+    <script>
+      (function () {
+        var NK = "tarot.notes.v1";
+        var CK = "tarot.cardnotes.v1";
+        var SK = "tarot.spreadlog.v1";
+        var AK = "tarot.annot.v1";
+        var status = document.getElementById("backup-status");
+        function read(k, fallback) {
+          try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(fallback)); } catch (e) { return fallback; }
+        }
+        // 标注、便签以及以后新增的本站数据都一并带走：换网址后 localStorage 不会自己跟过来，
+        // 所以备份要覆盖所有 tarot. 前缀的键，而不是只备份笔记
+        function extraKeys() {
+          var keys = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("tarot.") === 0 && k !== NK && k !== CK && k !== SK) keys.push(k);
+          }
+          return keys;
+        }
+        function annotCount() {
+          var all = read(AK, {});
+          var n = 0;
+          for (var key in all) {
+            var d = all[key] || {};
+            n += (d.marks || []).length + (d.notes || []).length;
+          }
+          return n;
+        }
+        function stats() {
+          var notes = read(NK, []);
+          var cardNotes = read(CK, {});
+          var chars = 0;
+          for (var i = 0; i < notes.length; i++) chars += (notes[i].title || "").length + (notes[i].body || "").length;
+          var filled = 0;
+          for (var k in cardNotes) { if (cardNotes[k] && cardNotes[k].trim()) { filled++; chars += cardNotes[k].length; } }
+          document.getElementById("stat-notes").textContent = notes.length;
+          document.getElementById("stat-cardnotes").textContent = filled;
+          document.getElementById("stat-chars").textContent = chars;
+          document.getElementById("stat-spreads").textContent = read(SK, []).length;
+          document.getElementById("stat-annot").textContent = annotCount();
+        }
+        function say(msg, state) {
+          status.textContent = msg;
+          status.setAttribute("data-state", state || "default");
+        }
+        document.getElementById("export-json").addEventListener("click", function () {
+          var extras = {};
+          var keys = extraKeys();
+          for (var i = 0; i < keys.length; i++) extras[keys[i]] = read(keys[i], null);
+          var payload = {
+            app: "tarot-handbook",
+            version: 2,
+            exportedAt: new Date().toISOString(),
+            notes: read(NK, []),
+            cardNotes: read(CK, {}),
+            spreads: read(SK, []),
+            extras: extras
+          };
+          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          var d = new Date();
+          var p = function (n) { return n < 10 ? "0" + n : "" + n; };
+          a.download = "tarot-backup-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          say("备份文件已生成，请保存到安全的位置", "complete");
+        });
+        document.getElementById("import-json").addEventListener("click", function () {
+          document.getElementById("import-file").click();
+        });
+        document.getElementById("import-file").addEventListener("change", function () {
+          var file = this.files && this.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var data = JSON.parse(reader.result);
+              if (!data || data.app !== "tarot-handbook") { say("这不是本工具的备份文件", "error"); return; }
+              if (data.notes) localStorage.setItem(NK, JSON.stringify(data.notes));
+              if (data.cardNotes) localStorage.setItem(CK, JSON.stringify(data.cardNotes));
+              if (data.spreads) localStorage.setItem(SK, JSON.stringify(data.spreads));
+              var restored = 0;
+              if (data.extras) {
+                for (var k in data.extras) {
+                  if (k.indexOf("tarot.") === 0 && data.extras[k] !== null && data.extras[k] !== undefined) {
+                    localStorage.setItem(k, JSON.stringify(data.extras[k]));
+                    restored++;
+                  }
+                }
+              }
+              stats();
+              say(restored ? "导入完成，笔记、牌阵和标注便签都已恢复" : "导入完成，数据已恢复", "complete");
+            } catch (e) {
+              say("文件解析失败，请确认是本工具导出的备份", "error");
+            }
+          };
+          reader.readAsText(file);
+        });
+        document.getElementById("print-pdf").addEventListener("click", function () { window.print(); });
+        stats();
+      })();
+    </script>
+    <script src="./annotate.js"></script>
+  </body>
+</html>
